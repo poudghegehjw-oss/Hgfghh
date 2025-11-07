@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="NB.CSS"> -->
+    <style>
+        #loco , #title{
+    font-weight: bolder;
+    text-shadow: 0px 2px 5px white;
+    color:rgb(0, 255, 255);
+
+
+}
+
+.choices{
+    
+    z-index: 3;
+    color: #ffffffff;
+    
+    border-color: rgb(255, 255, 255);
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    background-color: rgb(0, 28, 88);
+    border-bottom: none;
+}
+#choice4 {
+    z-index: 3;
+    color: #ffffffff;
+    
+    border-color: rgb(255, 255, 255);
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+    background-color: rgb(0, 28, 88);
+    border-top: none;
+}
+*{
+    user-select: none;
+}
+#choice1{
+    color: blue;
+}  
+#save{
+    box-shadow: 0px 2px 5px white;
+    color: #ffffffff;
+    width: 30%;
+    margin-top: 10%;
+    height: 60px;
+    border-color: blue;
+    background-color: blue;
+}
+#divnames h1 {
+    color: #ffffffff;
+}
+#divnames h2{
+    border: #000 2px solid;
+    background-color: #ffffffff;
+    color: blue;
+    margin: 0 5%;
+    text-shadow: 1px 1px 5px blue;
+}
+.text {
+    background-color: rgb(0, 132, 255);
+}
+
+#divsave , #divdevel{
+    height:65vh;
+    border: #ffffffff solid 2px;
+    background-color: rgb(0, 28, 88) ;
+}
+#divdevel h1 , h2 {
+    text-decoration:underline;
+}
+#divdevel {
+    overflow-y: auto;
+    font-weight: bolder;
+}
+#divdevel h2{
+    color: rgb(0, 226, 207);
+}
+#divdevel span{
+    color: aqua;
+}
+#divdevel p{
+    color: white;
+    font-weight: bolder;
+}
+#divnames{
+    text-align: center;
+    overflow: auto;
+    display: none;
+    
+
+    width: 100%;
+    height:65vh;
+    border: #ffffffff solid 2px;
+    background-color: rgb(0, 28, 88) ;
+}
+#dil{
+    display: block;
+    background-color: rgb(0, 236, 158);
+}
+
+#write{
+    width: 80%;
+    height: 50px;
+    background-color: black;
+    border:none;
+    color: #ffffffff;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0px 2px 5px white
+}
+
+#name {
+    border-radius: 30px;
+    display: inline;
+    margin: 20%;
+    
+    color: rgb(255, 255, 255);
+
+}
+#xx{
+    color: brown;
+}
+#butx{
+    border-color: blue 0px 2px 5px white;
+    color: #ffffffff; 
+    
+    width: 50px; height: 30px;
+    border-radius: 20%;
+    box-shadow: 0px 2px 5px white;
+    background-color: blue;
+}
+#names{
+    padding: 10px;
+    
+    
+    display: inline-block;
+    border-radius: 10px;
+    height: 50px;
+
+    width: 53%;
+}
+*{
+    text-align: center;
+    font-family: sans-serif;
+    cursor:default;
+}
+button {
+    border-style: solid;
+}
+body{
+    background-color: rgb(0, 28, 88);
+    text-align: center;
+}
+#search{
+    box-shadow: 0px 2px 5px white;
+    color: #ffffffff;
+    width: 30%;
+    margin-top: 10%;
+    height: 60px;
+    border-color: blue;
+    background-color: blue;
+}
+
+
+
+#divsearch{
+    text-align: center;
+    display: none;
+    height:65vh;
+    border: #ffffffff solid 2px;
+    background-color: rgb(0, 28, 88) ;
+}
+#lang {
+    /* position: absolute;
+    top: 3px;
+    left: 3px; */
+    padding: 5px;
+    margin: 5px;
+    width: 53%;
+    background-color: rgb(0, 177, 177);
+    color: #ffffffff;
+}
+#lang2 {
+    padding: 5px;
+    margin:  5px;
+    width: 53%;
+    border-color: white;
+    background-color: rgb(0, 177, 177);
+    color: #ffffffff;
+}
+#rsearch{
+    width: 80%;
+    height: 50px;
+    background-color: black;
+    border:none;
+    color: #ffffffff;
+    border-radius: 30px;
+    text-align: center;
+    box-shadow: 0px 2px 5px white
+}
+      </style>
+</head>
+<body>
+    <!-- english arabic -->
+    
+    <h1 id="title"><b><big>wilcome to <br><span title="search for the names" id="loco"> SFTN</span></big></b></h1>
+     <!-- bu -->
+    <button id="choice3" class="choices" onclick=" choice('divnames' , 'choice3', 'divsave', 'divsearch', 'choice1', 'choice2', 'divdevel','choice4')">All names</button>
+    <button id="choice1" class="choices" onclick=" choice('divsave' , 'choice1', 'divsearch' ,'divnames' , 'choice2','choice3',  'divdevel','choice4')">save names</button>
+    <button id="choice2" class="choices" onclick=" choice('divsearch' ,  'choice2','divsave' ,'divnames', 'choice1','choice3',  'divdevel','choice4') ">search names</button>
+    
+
+    <div id="divsave">
+    <br><br><br><br>
+    <label  style="color: rgb(255, 255, 255);">Enter a name to save it <br>
+        <input type="text" id="write"><br>
+        <button id="save">saveing</button>
+        </div>
+        
+          
+    <div id="divsearch">
+    <br><br><br><br>
+    <label style="color: rgb(255, 255, 255);">Enter a name to search it <br>
+        <input type="search" id="rsearch">
+        <button id="search"> searching </button><br>
+        <div id="names"></div>
+        </div>
+    <div id="divnames">
+        <h1>you don't have the names now</h1>
+    </div>
+</label>
+<div id="divdevel" style="display: none; overflow: auto;">
+    <button id="lang" onclick="gg()">Arabic</button>
+    <button id="lang2" onclick="ff()">Anglish</button>
+ <div id="eng">
+       
+ <h1 style="text-align: center; color: aqua;">developer</h1><br><br>
+ 
+
+<h2>The Biography</h2>
+<p style="color: rgb(255, 255, 255); font-weight: bolder;">
+    Hi, My name's 
+    <span>Abd Alreda</span> 
+    .Iam <span>12 yaers old</span>
+    .I from <span>Basra in Iraq</span>
+    .I have three <span>sisters</span> and tow <span style="color: aqua;">brothers</span><br>
+    .My dad's work is <span>michanck</span>
+    .My mom dosen't have the work
+</p>
+<h2>Creative field </h2>
+<p >
+    
+    .I love the <span>creativity</span>and
+    <span>drawing</span><br>
+    .<span>And I'm also creative in this field</span> 
+    .I saw <span>programming</span> as a place for creative 
+    .I used to dream of creating <span >Programs</span>  and 
+    <span>games </span> <br>
+    .And achieving that dream
+</p>
+ </div>
+ <div id="arabic" style="display: none; direction: rtl;">
+    <h1 style="text-align: center; color: aqua;">المبرمج</h1><br><br>
+    <h2>السيره الذاتيه</h2>
+    <p> مرحبا 
+         اسمي 
+    <span>عبد الرضا</span> 
+    .عمري <span>12 سنه</span>
+    .انا اعيش في <span>البصره في العراق </span>
+    .انا لدي ثلاثة <span>اخوات </span> و <span>اخوين اثنين </span><br>
+    .عمل ابي هو <span>ميكانيكي </span>
+    .وامي ليس لديها اي عمل  
+    </p>
+
+    <h2>المجال الابداعي</h2>
+    <p>
+        .انا احب <span>الابداع </span>و 
+    <span>الرسم</span><br>
+    .<span>وانا ايضا مبدع في هذا المجال </span> 
+    .انا رأيت <span>البرمجه </span>كمكان للابداع 
+    .كنت احلم بانشاء <span >البرامج</span>  و 
+    <span> الالعاب </span> <br>
+    .و تحقق  هذا الحلم  
+    </p>
+
+ </div>
+
+
+
+</div>
+<button id="choice4" class="choice" onclick="choice('divdevel','choice4','divnames','divsave','choice1','choice2','divsearch','choice3')">all developers</button>
+<script>
+    function choice(my  , that , you1 ,you2, you11 , bbbb, bvb , vvvv ){
+    document.getElementById(my).style.display="block"
+    document.getElementById(that).style.color="blue"
+    
+    document.getElementById(you1).style.display="none"
+    document.getElementById(you2).style.display="none"
+      document.getElementById(you11).style.color="white"
+    document.getElementById(bbbb).style.color="white"   
+    document.getElementById(bvb).style.display="none"
+    document.getElementById(vvvv).style.color="white"
+    
+}
+function gg(){
+    document.getElementById("eng").style.display="none"
+    document.getElementById("arabic").style.display='block'
+    document.getElementById("lang").style.borderColor="white"
+    document.getElementById("lang2").style.borderColor="black"
+    
+}
+function ff(){
+    document.getElementById("eng").style.display="block"
+    document.getElementById("arabic").style.display='none'
+    document.getElementById("lang2").style.borderColor="white"
+    document.getElementById("lang").style.borderColor="black"
+    
+}
+var h = []  
+function del(){
+    let x = confirm("are you deletting your names")
+    if (x){
+        localStorage.clear()
+        h = []
+        document.getElementById("divnames").innerHTML=<h1>you don't have the names now</h1>
+    }
+}
+
+
+if (localStorage.getItem("namesall")){
+    h =JSON.parse(localStorage.getItem("namesall"))
+    document.getElementById("divnames").innerHTML=<button id="delete" onclick="del()" style="width: 100%; background-color: aqua; color: red; border-color: aqua; display:block;" >DELET</button><h2>${ h.join('</h2><h2>') }</h2><h2 id="text"></h2>
+}
+function c(){
+    if (h.includes(document.getElementById("write").value)){
+        alert("bbb")
+    }
+    else{
+    h.push(document.getElementById("write").value)
+    localStorage.setItem("namesall", JSON.stringify(h))
+    document.getElementById("divnames").innerHTML=<button id="delete" onclick="del()" style="width: 100%; background-color: aqua; color: red; border-color: aqua; display:block;" >DELET</button><h2>${ h.join('</h2><h2>') }</h2><h2 id="text"></h2>
+}
+    document.getElementById("write").value =""
+    
+}
+document.getElementById("write").addEventListener("keydown", (e)=>{
+       if(e.key.toLocaleLowerCase()=="enter"){
+        c()
+       }
+       
+    })
+function x(){
+    let v = confirm("are you deletting it ")
+    if (v){
+    let x = h.indexOf(document.getElementById("name").innerHTML)
+    h.splice(x , 1)
+    localStorage.setItem("namesall", h)
+    
+    // document.querySelector("#names").innerHTML=<span id="name">${c.join(" - ")}</span><button onclick="x()" id="butx"><b><big>x</big></b></button> 
+    document.getElementById("divnames").innerHTML=<button id="delete" onclick="del()" style="width: 100%; background-color: aqua; color: red; border-color: aqua; display:block;" >DELET</button><h2>${ h.join('</h2><h2>') }</h2><h2 id="text"></h2>
+    if (h.length==0){
+        document.getElementById("divnames").innerHTML="<h1>you don't have the names now</h1>"
+    }
+    s()
+}}
+
+setInterval(()=>{
+    s()
+},500)
+function s(){
+    var gg=document.getElementById("rsearch").value
+    var c = h.filter(z => z.includes(gg))
+    if (gg==""){
+         document.querySelector("#names").innerHTML=``
+    }
+    // else if (h.length<1){
+    //     document.querySelector("#names").innerHTML=<h3 id="xx">you dosen't have the names new</h3> 
+
+    // }
+    else if (c.length!=0){
+        
+        
+        document.querySelector("#names").innerHTML=<span id="name">${c.join(" - ")}</span><button onclick="x()" id="butx"><b><big>x</big></b></button> 
+    }
+    else{
+        
+        document.querySelector("#names").innerHTML=<h1 id="xx"><b><big>X</big></b></h1> 
+    }
+        
+    
+}
+
+</script>
+</body>
+</html>
